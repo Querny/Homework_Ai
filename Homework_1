@@ -1,3 +1,5 @@
+#Почти всё сделал сам, но иногда смотрел в решение.
+
 class Person:
     def __init__(self, name):
         self.__name = name
