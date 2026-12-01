@@ -1,0 +1,73 @@
+class Person:
+    def __init__(self, name):
+        self.__name = name
+
+    @property
+    def name(self):
+        return self.__name
+
+    def display_info(self):
+        print(f'Name - {self.__name}')
+
+
+class Student(Person):
+    def __init__(self, name, scholarship):
+        Person.__init__(self, name)
+        self.__scholarship = 0
+        self.set_scholarship(scholarship)
+
+    @property
+    def scholarship(self):
+        return self.__scholarship
+
+    def set_scholarship(self, amount):
+        if amount < 0:
+            print('Scholarship cannot be negative')
+        else:
+            self.__scholarship = amount
+
+    def study(self):
+        print(f'{self.name} study. Scholarship - {self.scholarship}')
+
+
+class Employer(Person):
+    def __init__(self, name, salary):
+        Person.__init__(self, name)
+        self.__salary = 0
+        self.set_salary(salary)
+
+    @property
+    def salary(self):
+        return self.__salary
+
+    def set_salary(self, amount):
+        if amount < 0:
+            print('Salary cannot be negative')
+        else:
+            self.__salary = amount
+
+    def work(self):
+        print(f'{self.name} work. Salary - {self.salary}')
+
+
+class WorkingStudent(Employer, Student):
+    def __init__(self, name, salary, scholarship):
+        Employer.__init__(self, name, salary)
+        Student.__init__(self, name, scholarship)
+
+    def get_total_income(self):
+        return self.salary + self.scholarship
+
+
+Tom = Student('Tom', 100)
+Tom.study()
+Tom.set_scholarship(-200)
+
+Derek = Employer('Derek', 2000)
+Derek.work()
+
+John = WorkingStudent('John', 1000, 200)
+John.display_info()
+John.study()
+John.work()
+print(f'Total income {John.name} - {John.get_total_income()}')
